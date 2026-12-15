@@ -1,0 +1,17 @@
+* {
+    box-sizing: border-box;
+    
+}
+.container {
+    
+   
+    width: 640px;
+    display: flex;
+    flex-wrap: wrap;
+}
+.cell {
+    width: 40px;
+    aspect-ratio: 1;
+    border: 1px solid black;
+
+}
