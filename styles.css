@@ -5,12 +5,13 @@
 .container {
     
    
-    width: 640px;
+    width: 960px;
+    aspect-ratio: 1;
     display: flex;
     flex-wrap: wrap;
 }
 .cell {
-    width: 40px;
+    
     aspect-ratio: 1;
     border: 1px solid black;
 

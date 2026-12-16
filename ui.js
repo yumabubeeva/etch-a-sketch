@@ -1,20 +1,44 @@
+const container = document.querySelector('.container');
+let gridNum = 16;
+const CONTAINER_WIDTH = container.clientWidth;
+console.log(CONTAINER_WIDTH);
+createGrid(gridNum);
+const gridNumBtn = document.querySelector('button');
+gridNumBtn.addEventListener('click', askGridNumber);
 
-const container = document.querySelector('div');
-let GRID_NUM = 16;
+function createGrid(gridNum) {
 
-for (let i=0; i<GRID_NUM; i++) {
-    for (let j = 0; j < GRID_NUM; j++) {
+    for (let i=0; i<gridNum; i++) {
+    for (let j = 0; j < gridNum; j++) {
         const cell = document.createElement('div');
-        cell.classList.add('cell')
-        cell.textContent = "-";
-        container.append(cell);
+        cell.style.width = `${CONTAINER_WIDTH / gridNum}px`;
         cell.classList.add('cell');
+        container.append(cell);
         cell.addEventListener('mouseenter', changeColor);
-        // cell.addEventListener('mou')
     }
     
 }
+}
+
 function changeColor() {
     this.style.backgroundColor = 'red';
 }
 
+
+function askGridNumber(){
+    gridNum = prompt('how many cells in line you want');
+    if (gridNum === null) {
+    return; }
+    if (gridNum > 100) alert('Too much');
+    else if (gridNum>0){
+
+    removeGrid();
+    createGrid(gridNum);
+    }
+    else { alert('Please enter a valid number');
+}
+   
+}
+function removeGrid(){
+    container.replaceChildren();
+}
