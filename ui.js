@@ -21,7 +21,10 @@ function createGrid(gridNum) {
 }
 
 function changeColor() {
-    this.style.backgroundColor = 'red';
+    let r = Math.floor(Math.random()*256);
+    let g = Math.floor(Math.random()*256);
+    let b = Math.floor(Math.random()*256);
+    this.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
 }
 
 
